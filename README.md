@@ -1,45 +1,36 @@
-# Smart House Microservices
+# Smart House — Spring Cloud microservices
 
-Notre architecture va contenir l’ensemble des microservices :
+Microservices version of the Smart House back end, split by business capability behind an API gateway.
 
-​
+![Java](https://img.shields.io/badge/Java-17-blue) ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-2.6.7-6DB33F) ![Spring Cloud](https://img.shields.io/badge/Spring%20Cloud-2021.0.1-6DB33F)
 
-Microservice 1 : API Gateway
+| Service | Role (from its dependencies) |
+|---|---|
+| `registry-service` | Eureka service registry |
+| `gateway-service` | Spring Cloud Gateway, single entry point |
+| `configServer-service` | Centralised configuration |
+| `device-service` | Devices — JPA, OpenFeign, Resilience4j circuit breaker, AMQP messaging, Sleuth tracing |
+| `history-service` | Device history — JPA |
+| `notification-service` | Notifications over AMQP |
+| `weatherForcast-service` | Weather data through OpenFeign |
+| `consumption-service`, `deviceAuthority-service` | Consumption and device permissions |
 
-Microservice 2 : User Management
+## The Smart House project
 
-Microservice 3 : Device Management Service
+| Repository | Role |
+|---|---|
+| [smartHousePartieServer](https://github.com/MohssineElAttari/smartHousePartieServer) | Spring Boot REST API (MongoDB, Spring Security) |
+| [Smart_House_Angular_final](https://github.com/MohssineElAttari/Smart_House_Angular_final) | Angular web dashboard — [live demo](https://smarthouse.m-elattari.com) |
+| [smart-house-Mobile-App-Ionic](https://github.com/MohssineElAttari/smart-house-Mobile-App-Ionic) | Ionic / Angular mobile app |
+| [smarthouse-microservice](https://github.com/MohssineElAttari/smarthouse-microservice) | Spring Cloud microservices version |
 
-Microservice 4 : Device Authority Service
+Case study: [https://m-elattari.com/en/projects/smart-home/](https://m-elattari.com/en/projects/smart-home/)
 
-Microservice 5 : Weather Forcast Service
+## Run locally
 
-Microservice 6 : Energy Consumption
+Start `registry-service` first, then `configServer-service`, `gateway-service` and the business services (`./mvnw spring-boot:run` in each folder).
 
-Microservice 7 : Notification Service (Twilio)
+## Author
 
-Microservice 8 : Discovery Service
-
-Microservice 9 : Configuration Service
-
-​
-![alt text](https://simplonline-v3-prod.s3.eu-west-3.amazonaws.com/media/image/png/23252e23-f1d8-4229-b308-7d72410a7605.png)
-
-​
-
-Contraintes:
-
-Utiliser Maven Muti-modules
-* Gateway: Spring Cloud Gateway
-* Authentication + Authorization: (Openid connect + OAuth 2.0) Keycloak
-* Internal Services Communication : RestTemplate | WebClient | OpenFeign
-* Config Server: Spring Cloud Config Server (GitHub as a remote repository)
-* Centralized Secrets Storage: Vault
-* Service Discovery : Eureka
-* Event Driven Microservices: RabbitMQ | Apache Kafka
-* Circuit Breaker: Hystrix | Resilience 4j
-* Distributed Tracing: Zipkin & Sleuth
-* Centralized Logging: ELK (Elasticsearch, Logstash, Kibana)
-* Tests : Unit Tests (JUnit & Mockito) & Integration Tests (Testing with Containers: Testcontainers).
-* CI/CD : Jenkins | GitHub Actions
-* Deployment: Docker & Kubernetes
+**Mohssine Elattari** — Full Stack Java (Spring Boot) & Angular developer, Casablanca.
+[Portfolio](https://m-elattari.com/en/) · [LinkedIn](https://www.linkedin.com/in/mohssine-elattari-6b3876231/) · contact@m-elattari.com
